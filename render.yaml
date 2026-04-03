@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: binance-guard
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: BINANCE_API_KEY
+        sync: false
+      - key: BINANCE_API_SECRET
+        sync: false
+      - key: STOP_LOSS_PCT
+        value: "20"
