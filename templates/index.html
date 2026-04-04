@@ -44,8 +44,10 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
 .card-lbl{font-size:10px;font-weight:700;color:var(--fg2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
 
 /* ── 잔액 ───────────────────────────── */
+.bal-row{display:flex;justify-content:space-between;align-items:flex-end}
 .bal-big{font-size:40px;font-weight:800;color:var(--green);letter-spacing:-1px}
 .bal-sub{font-size:12px;color:var(--fg2);margin-top:4px}
+.today-pnl{font-size:14px;font-weight:800;text-align:right;line-height:1.5}
 
 /* ── 프로그레스 ─────────────────────── */
 .prog-wrap{margin-top:14px}
@@ -55,11 +57,12 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
 .prog-bar{background:var(--bg4);border-radius:6px;height:9px;overflow:hidden}
 .prog-fill{height:100%;border-radius:6px;transition:width .6s ease}
 .fill-daily{background:linear-gradient(90deg,var(--blue),var(--green))}
+.fill-loss{background:linear-gradient(90deg,var(--yellow),var(--red))}
 .fill-goal{background:linear-gradient(90deg,var(--purple),var(--yellow),var(--green))}
 .prog-note{font-size:10px;color:var(--fg2);margin-top:4px}
 
-/* ── 스탯 ───────────────────────────── */
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+/* ── 스탯 (2×2) ─────────────────────── */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat{background:var(--bg3);border-radius:14px;padding:12px;text-align:center}
 .stat-n{font-size:22px;font-weight:800}
 .stat-l{font-size:10px;color:var(--fg2);margin-top:3px}
@@ -119,7 +122,7 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
 .overlay.on{display:flex}
 .ov-icon{font-size:80px;margin-bottom:16px;animation:bounce 2s infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.ov-title{font-size:30px;font-weight:900;color:var(--yellow);margin-bottom:10px}
+.ov-title{font-size:30px;font-weight:900;margin-bottom:10px}
 .ov-sub{font-size:15px;color:var(--fg2);line-height:1.8;margin-bottom:32px}
 .ov-btn{
   background:var(--bg3);border:1px solid var(--border);color:var(--fg2);
@@ -137,8 +140,13 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
   background:var(--bg2);border-radius:22px 22px 0 0;
   padding:24px 16px 32px;width:100%;max-width:480px;margin:0 auto;
   border-top:1px solid var(--border);
+  max-height:88vh;overflow-y:auto;
 }
 .modal-title{font-size:18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.sect{
+  font-size:10px;font-weight:800;color:var(--blue);letter-spacing:2px;text-transform:uppercase;
+  margin:18px 0 12px;border-top:1px solid var(--border);padding-top:14px;
+}
 .field{margin-bottom:14px}
 .field label{font-size:11px;color:var(--fg2);font-weight:700;letter-spacing:.5px;display:block;margin-bottom:6px}
 .field input[type=text],.field input[type=password]{
@@ -150,6 +158,33 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
 .range-row{display:flex;align-items:center;gap:10px}
 .range-row input[type=range]{flex:1;accent-color:var(--yellow)}
 .range-val{font-size:16px;font-weight:800;color:var(--yellow);width:40px;text-align:right}
+
+/* ── 토글 스위치 ────────────────────── */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.toggle-label{font-size:13px;color:var(--fg);font-weight:600}
+.toggle-sub{font-size:10px;color:var(--fg2);margin-top:2px}
+.toggle-sw{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0}
+.toggle-sw input{opacity:0;width:0;height:0;position:absolute}
+.sw-track{position:absolute;cursor:pointer;inset:0;background:var(--bg4);border-radius:26px;transition:.3s;border:1px solid var(--border)}
+.sw-track:before{content:"";position:absolute;height:20px;width:20px;left:2px;top:2px;background:var(--fg2);border-radius:50%;transition:.3s}
+.toggle-sw input:checked + .sw-track{background:rgba(0,230,118,.2);border-color:var(--green)}
+.toggle-sw input:checked + .sw-track:before{transform:translateX(20px);background:var(--green)}
+
+/* ── 숫자 입력 ──────────────────────── */
+.sub-field{background:var(--bg3);border-radius:12px;padding:12px;margin-bottom:12px}
+.sub-lbl{font-size:11px;color:var(--fg2);font-weight:700;letter-spacing:.5px;display:block;margin-bottom:8px}
+.num-row{display:flex;align-items:center;gap:8px}
+.num-row input[type=number]{
+  flex:1;padding:11px 13px;border-radius:10px;
+  background:var(--bg2);border:1px solid var(--border);
+  color:var(--fg);font-size:15px;font-weight:700;
+  -moz-appearance:textfield;
+}
+.num-row input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.num-row input:focus{outline:none;border-color:var(--blue)}
+.num-sfx{font-size:16px;font-weight:800;color:var(--fg2);width:24px}
+
+.note-box{font-size:11px;color:var(--fg2);margin-bottom:14px;line-height:1.7;padding:10px;background:var(--bg3);border-radius:10px}
 .save-btn{
   width:100%;padding:15px;border:none;border-radius:14px;
   background:var(--yellow);color:#000;font-size:15px;font-weight:800;
@@ -183,10 +218,15 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
   <!-- 잔액 + 목표 -->
   <div class="card">
     <div class="card-lbl">잔액 현황</div>
-    <div class="bal-big" id="balBig">$0.00</div>
+    <div class="bal-row">
+      <div class="bal-big" id="balBig">$0.00</div>
+      <div class="today-pnl" id="todayPnl" style="color:var(--fg2)">
+        오늘 ±$0.00<br><span style="font-size:11px">(0.00%)</span>
+      </div>
+    </div>
     <div class="bal-sub" id="balSub">가용: $0.00</div>
 
-    <!-- 오늘 목표 -->
+    <!-- 오늘 수익 목표 -->
     <div class="prog-wrap">
       <div class="prog-row">
         <span class="prog-title">오늘 목표</span>
@@ -196,6 +236,30 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
         <div class="prog-fill fill-daily" id="dailyBar" style="width:0%"></div>
       </div>
       <div class="prog-note" id="dailyNote">0.0%</div>
+    </div>
+
+    <!-- 총 포지션 노출 -->
+    <div class="prog-wrap" id="exposureWrap" style="display:none">
+      <div class="prog-row">
+        <span class="prog-title">총 노출</span>
+        <span class="prog-val" id="exposureTgt" style="color:var(--purple)">0%</span>
+      </div>
+      <div class="prog-bar">
+        <div class="prog-fill" id="exposureBar" style="width:0%;background:linear-gradient(90deg,var(--blue),var(--purple))"></div>
+      </div>
+      <div class="prog-note" id="exposureNote">$0.00 / $0.00</div>
+    </div>
+
+    <!-- 일일 손실 한도 -->
+    <div class="prog-wrap" id="lossWrap" style="display:none">
+      <div class="prog-row">
+        <span class="prog-title">손실 한도</span>
+        <span class="prog-val" id="lossTgt" style="color:var(--red)">-0.0%</span>
+      </div>
+      <div class="prog-bar">
+        <div class="prog-fill fill-loss" id="lossBar" style="width:0%"></div>
+      </div>
+      <div class="prog-note" id="lossNote">0.0% 소진</div>
     </div>
 
     <!-- 전체 목표 -->
@@ -211,7 +275,7 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
     </div>
   </div>
 
-  <!-- 스탯 -->
+  <!-- 스탯 2×2 -->
   <div class="stats">
     <div class="stat">
       <div class="stat-n" id="nLev" style="color:var(--yellow)">0</div>
@@ -220,6 +284,10 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
     <div class="stat">
       <div class="stat-n" id="nSL" style="color:var(--red)">0</div>
       <div class="stat-l">자동<br>손절</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n" id="nTrim" style="color:var(--blue)">0</div>
+      <div class="stat-l">진입<br>조정</div>
     </div>
     <div class="stat">
       <div class="stat-n" id="nUpd" style="color:var(--fg2);font-size:13px;margin-top:4px">-</div>
@@ -249,9 +317,9 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
 
 <!-- 잠금 오버레이 -->
 <div class="overlay" id="lockOverlay">
-  <div class="ov-icon">&#127381;</div>
-  <div class="ov-title">오늘 목표 달성!</div>
-  <div class="ov-sub" id="lockSub">수고했습니다.<br>포지션이 모두 정리됐습니다.<br>내일 다시 거래하세요.</div>
+  <div class="ov-icon" id="ovIcon">🎉</div>
+  <div class="ov-title" id="ovTitle" style="color:var(--yellow)">오늘 목표 달성!</div>
+  <div class="ov-sub" id="lockSub">포지션이 모두 정리됐습니다.<br>내일 다시 거래하세요.</div>
   <button class="ov-btn" onclick="confirmResetLock()">관리자 해제</button>
 </div>
 
@@ -263,6 +331,7 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
       <button class="icon-btn" onclick="closeSettings()">&#10005;</button>
     </div>
 
+    <!-- 섹션 1: API & 자동 손절 -->
     <div class="field">
       <label>BINANCE API KEY (선물 거래 권한 필요)</label>
       <input type="text" id="iKey" placeholder="API Key 입력" autocomplete="off" autocorrect="off" spellcheck="false">
@@ -272,17 +341,90 @@ html,body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMa
       <input type="password" id="iSecret" placeholder="API Secret 입력" autocomplete="off">
     </div>
     <div class="field">
-      <label>자동 손절 기준: 손실이 포지션의 <span id="slLbl">20</span>% 초과 시 청산</label>
+      <label>자동 손절: 포지션 손실이 <span id="slLbl">20</span>% 초과 시 청산</label>
       <div class="range-row">
         <span style="font-size:12px;color:var(--fg2)">5%</span>
         <input type="range" id="slRange" min="5" max="80" value="20"
-               oninput="document.getElementById('slLbl').textContent=this.value">
+               oninput="document.getElementById('slLbl').textContent=this.value;document.getElementById('slVal').textContent=this.value+'%'">
         <span style="font-size:12px;color:var(--fg2)">80%</span>
         <div class="range-val" id="slVal">20%</div>
       </div>
     </div>
 
-    <div style="font-size:11px;color:var(--fg2);margin-bottom:14px;line-height:1.7;padding:10px;background:var(--bg3);border-radius:10px;">
+    <!-- 섹션 2: 일일 수익 목표 -->
+    <div class="sect">일일 수익 목표</div>
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-label">직접 수익률 설정</div>
+        <div class="toggle-sub">OFF = 복리 공식 자동 계산</div>
+      </div>
+      <label class="toggle-sw">
+        <input type="checkbox" id="useCustomProfit" onchange="toggleProfitInput()">
+        <span class="sw-track"></span>
+      </label>
+    </div>
+    <div id="profitInputWrap" style="display:none">
+      <div class="sub-field">
+        <span class="sub-lbl">목표 일일 수익률</span>
+        <div class="num-row">
+          <input type="number" id="dailyProfitPct" min="0.1" max="99.9" step="0.1" value="5.0">
+          <span class="num-sfx">%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 섹션 3: 일일 손실 한도 -->
+    <div class="sect">일일 손실 한도</div>
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-label">손실 한도 활성화</div>
+        <div class="toggle-sub">초과 시 당일 거래 중단</div>
+      </div>
+      <label class="toggle-sw">
+        <input type="checkbox" id="dailyLossEnabled" checked onchange="toggleLossInput()">
+        <span class="sw-track"></span>
+      </label>
+    </div>
+    <div id="lossInputWrap">
+      <div class="sub-field">
+        <span class="sub-lbl">최대 일일 손실률</span>
+        <div class="num-row">
+          <input type="number" id="dailyLossPct" min="0.1" max="99.9" step="0.1" value="10.0">
+          <span class="num-sfx">%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 섹션 4: 분할매수 제한 -->
+    <div class="sect">분할매수 제한</div>
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-label">1차 진입 한도 제한</div>
+        <div class="toggle-sub">2차 이후(물타기)는 제한 없음</div>
+      </div>
+      <label class="toggle-sw">
+        <input type="checkbox" id="splitEntryEnabled" checked onchange="toggleSplitInput()">
+        <span class="sw-track"></span>
+      </label>
+    </div>
+    <div id="splitInputWrap">
+      <div class="sub-field">
+        <span class="sub-lbl">1차 진입 최대 금액 (잔액 대비)</span>
+        <div class="num-row">
+          <input type="number" id="firstEntryPct" min="1" max="100" step="1" value="10">
+          <span class="num-sfx">%</span>
+        </div>
+      </div>
+      <div class="sub-field">
+        <span class="sub-lbl">전체 포지션 최대 합산 한도 (잔액 대비)</span>
+        <div class="num-row">
+          <input type="number" id="maxTotalPct" min="1" max="100" step="1" value="50">
+          <span class="num-sfx">%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:18px">
       &#9888; API 키는 <strong>선물 거래 허용</strong>으로 발급하세요.<br>
       출금 권한은 불필요합니다 (보안).
     </div>
@@ -321,9 +463,9 @@ function render(d) {
     wsDot.className  = 'dot';
   }
 
-  // 상태 필 업데이트
-  const pill = document.getElementById('pill');
-  const dot  = document.getElementById('dot');
+  // 상태 필
+  const pill    = document.getElementById('pill');
+  const dot     = document.getElementById('dot');
   const pillTxt = document.getElementById('pillTxt');
   if (d.locked_today) {
     pill.className = 'status-pill lock';
@@ -342,16 +484,26 @@ function render(d) {
   // 토글 버튼
   const btn = document.getElementById('toggleBtn');
   if (d.running) {
-    btn.textContent  = '가디언 중지';
-    btn.className    = 'btn btn-stop';
+    btn.textContent = '가디언 중지';
+    btn.className   = 'btn btn-stop';
   } else {
-    btn.textContent  = '가디언 시작';
-    btn.className    = 'btn btn-start';
+    btn.textContent = '가디언 시작';
+    btn.className   = 'btn btn-start';
   }
 
   // 잔액
   document.getElementById('balBig').textContent = fmt(d.balance);
   document.getElementById('balSub').textContent = '가용: ' + fmt(d.available);
+
+  // 오늘 손익
+  const pnl    = d.today_pnl    || 0;
+  const pnlPct = d.today_pnl_pct || 0;
+  const pnlEl  = document.getElementById('todayPnl');
+  const sign   = pnl >= 0 ? '+' : '';
+  const col    = pnl > 0 ? 'var(--green)' : pnl < 0 ? 'var(--red)' : 'var(--fg2)';
+  const arrow  = pnl > 0 ? '▲' : pnl < 0 ? '▼' : '±';
+  pnlEl.style.color = col;
+  pnlEl.innerHTML = `오늘 ${arrow} ${sign}${fmt(pnl)}<br><span style="font-size:11px">(${sign}${pnlPct.toFixed(2)}%)</span>`;
 
   // 오늘 목표 진행
   const dp = pct(d.balance, d.daily_target);
@@ -360,37 +512,70 @@ function render(d) {
   document.getElementById('dailyNote').textContent =
     dp.toFixed(1) + '%  (' + fmt(d.balance) + ' / ' + fmt(d.daily_target) + ')';
 
+  // 총 포지션 노출 바
+  const exposureWrap = document.getElementById('exposureWrap');
+  if (d.split_entry_enabled) {
+    exposureWrap.style.display = 'block';
+    const maxTotal    = d.balance * (d.max_total_pct || 50) / 100;
+    const totalNotional = posArr.reduce((s, p) => s + (p.markPrice || p.entryPrice) * p.amt, 0);
+    const expPct      = maxTotal > 0 ? Math.min(100, totalNotional / maxTotal * 100) : 0;
+    const barColor    = expPct >= 90 ? 'var(--red)' : expPct >= 70 ? 'var(--yellow)' : 'var(--blue)';
+    document.getElementById('exposureTgt').textContent    = (d.max_total_pct || 50).toFixed(0) + '% 한도';
+    document.getElementById('exposureBar').style.width    = expPct + '%';
+    document.getElementById('exposureBar').style.background = `linear-gradient(90deg,var(--blue),${barColor})`;
+    document.getElementById('exposureNote').textContent   =
+      expPct.toFixed(1) + '% 사용  (' + fmt(totalNotional) + ' / ' + fmt(maxTotal) + ')';
+  } else {
+    exposureWrap.style.display = 'none';
+  }
+
+  // 일일 손실 한도 바
+  const lossWrap = document.getElementById('lossWrap');
+  if (d.daily_loss_enabled) {
+    lossWrap.style.display = 'block';
+    const ds        = d.day_start_balance || d.balance;
+    const lossFloor = ds * (1 - (d.daily_loss_pct || 10) / 100);
+    const lossProg  = pnl < 0 ? Math.min(100, Math.abs(pnl) / Math.max(0.01, ds - lossFloor) * 100) : 0;
+    document.getElementById('lossTgt').textContent  = '-' + (d.daily_loss_pct || 10).toFixed(1) + '%';
+    document.getElementById('lossBar').style.width  = lossProg + '%';
+    document.getElementById('lossNote').textContent =
+      lossProg.toFixed(1) + '% 소진  (한도: ' + fmt(lossFloor) + ')';
+  } else {
+    lossWrap.style.display = 'none';
+  }
+
   // 전체 목표 진행
   const gp = pct(d.balance - (d.goal_start||65), (d.goal_end||65000) - (d.goal_start||65));
-  document.getElementById('goalPct').textContent  = gp.toFixed(3) + '%';
-  document.getElementById('goalBar').style.width  = gp + '%';
-  const totalDays  = d.goal_days || 271;
-  const startDate  = new Date(d.goal_start_date || '2026-04-04');
-  const today      = new Date();
-  const elapsed    = Math.max(0, Math.floor((today - startDate) / 86400000));
-  const remaining  = Math.max(0, totalDays - elapsed);
+  document.getElementById('goalPct').textContent = gp.toFixed(3) + '%';
+  document.getElementById('goalBar').style.width = gp + '%';
+  const totalDays = d.goal_days || 271;
+  const startDate = new Date(d.goal_start_date || '2026-04-04');
+  const today     = new Date();
+  const elapsed   = Math.max(0, Math.floor((today - startDate) / 86400000));
+  const remaining = Math.max(0, totalDays - elapsed);
   document.getElementById('goalDays').textContent =
     `경과 ${elapsed}일 / 남은 ${remaining}일 / 목표 $65,000`;
 
   // 스탯
-  document.getElementById('nLev').textContent = d.leverage_resets;
-  document.getElementById('nSL').textContent  = d.sl_closes;
-  document.getElementById('nUpd').textContent = d.last_update || '-';
+  document.getElementById('nLev').textContent  = d.leverage_resets;
+  document.getElementById('nSL').textContent   = d.sl_closes;
+  document.getElementById('nTrim').textContent = d.entry_trims || 0;
+  document.getElementById('nUpd').textContent  = d.last_update || '-';
 
   // 포지션
-  const posEl = document.getElementById('posList');
+  const posEl  = document.getElementById('posList');
   const posArr = d.positions || [];
   document.getElementById('posCount').textContent = posArr.length;
   if (posArr.length === 0) {
     posEl.innerHTML = '<div class="pos-empty">포지션 없음</div>';
   } else {
     posEl.innerHTML = posArr.map(p => {
-      const sign  = p.pnl >= 0 ? '+' : '';
-      const pc    = p.pnl >= 0 ? 'pos' : 'neg';
-      const sc    = p.side === 'LONG' ? 'long' : 'short';
+      const sign   = p.pnl >= 0 ? '+' : '';
+      const pc     = p.pnl >= 0 ? 'pos' : 'neg';
+      const sc     = p.side === 'LONG' ? 'long' : 'short';
       const lbadge = p.leverage > 1
         ? `<span class="lev-badge">${p.leverage}x &#9888;</span>` : '';
-      const sym   = p.symbol.replace('USDT', '');
+      const sym    = p.symbol.replace('USDT','');
       return `<div class="pos-item">
         <div>
           <div class="pos-sym">${sym}<span style="font-size:11px;color:var(--fg2)">/USDT</span>${lbadge}</div>
@@ -415,25 +600,52 @@ function render(d) {
     errEl.className   = 'err on';
     errEl.textContent = '오류: ' + d.error;
   } else {
-    errEl.className   = 'err';
+    errEl.className = 'err';
   }
 
   // 잠금 오버레이
   const ov = document.getElementById('lockOverlay');
   ov.className = d.locked_today ? 'overlay on' : 'overlay';
   if (d.locked_today) {
-    document.getElementById('lockSub').innerHTML =
-      `잔액 <strong style="color:var(--green)">${fmt(d.balance)}</strong> 으로<br>` +
-      `오늘 목표 <strong style="color:var(--yellow)">${fmt(d.daily_target)}</strong> 달성!<br>` +
-      `수고했습니다. 내일 다시 거래하세요.`;
+    const isLoss = d.lock_reason === 'loss';
+    document.getElementById('ovIcon').textContent  = isLoss ? '🛑' : '🎉';
+    document.getElementById('ovTitle').style.color = isLoss ? 'var(--red)' : 'var(--yellow)';
+    document.getElementById('ovTitle').textContent = isLoss ? '손실 한도 초과!' : '오늘 목표 달성!';
+    document.getElementById('lockSub').innerHTML   = isLoss
+      ? `일일 손실 한도에 도달했습니다.<br>손실: <strong style="color:var(--red)">${fmt(pnl)}</strong> (${pnlPct.toFixed(2)}%)<br>오늘 거래가 중단됐습니다.`
+      : `잔액 <strong style="color:var(--green)">${fmt(d.balance)}</strong> 으로<br>오늘 목표 <strong style="color:var(--yellow)">${fmt(d.daily_target)}</strong> 달성!<br>수고했습니다. 내일 다시 거래하세요.`;
   }
 
-  // 설정 슬라이더 동기화
+  // 설정 동기화 (모달 닫혀있을 때만)
   if (!document.getElementById('modal').classList.contains('on')) {
-    document.getElementById('slRange').value = d.stop_loss_pct;
-    document.getElementById('slLbl').textContent = d.stop_loss_pct;
-    document.getElementById('slVal').textContent  = d.stop_loss_pct + '%';
+    document.getElementById('slRange').value              = d.stop_loss_pct;
+    document.getElementById('slLbl').textContent          = d.stop_loss_pct;
+    document.getElementById('slVal').textContent          = d.stop_loss_pct + '%';
+    document.getElementById('useCustomProfit').checked    = !!d.use_profit_pct;
+    document.getElementById('dailyProfitPct').value       = d.daily_profit_pct || 5;
+    document.getElementById('dailyLossEnabled').checked   = !!d.daily_loss_enabled;
+    document.getElementById('dailyLossPct').value         = d.daily_loss_pct || 10;
+    document.getElementById('splitEntryEnabled').checked  = !!d.split_entry_enabled;
+    document.getElementById('firstEntryPct').value        = d.first_entry_pct || 10;
+    document.getElementById('maxTotalPct').value          = d.max_total_pct || 50;
+    toggleProfitInput();
+    toggleLossInput();
+    toggleSplitInput();
   }
+}
+
+// ── 설정 토글 헬퍼 ────────────────────────────────────────────
+function toggleProfitInput() {
+  document.getElementById('profitInputWrap').style.display =
+    document.getElementById('useCustomProfit').checked ? 'block' : 'none';
+}
+function toggleLossInput() {
+  document.getElementById('lossInputWrap').style.display =
+    document.getElementById('dailyLossEnabled').checked ? 'block' : 'none';
+}
+function toggleSplitInput() {
+  document.getElementById('splitInputWrap').style.display =
+    document.getElementById('splitEntryEnabled').checked ? 'block' : 'none';
 }
 
 // ── 액션 ──────────────────────────────────────────────────────
@@ -453,7 +665,7 @@ async function confirmCloseAll() {
 }
 
 async function confirmResetLock() {
-  if (!confirm('정말 잠금을 해제하시겠습니까?\n목표 달성 후 추가 거래는 손실 위험이 있습니다.')) return;
+  if (!confirm('정말 잠금을 해제하시겠습니까?\n추가 거래는 손실 위험이 있습니다.')) return;
   await fetch('/api/reset_lock', {method:'POST'});
   fetchStatus();
 }
@@ -463,16 +675,21 @@ function openSettings()  { document.getElementById('modal').className = 'modal o
 function closeSettings() { document.getElementById('modal').className = 'modal'; }
 function onModalBg(e)    { if(e.target===document.getElementById('modal')) closeSettings(); }
 
-document.getElementById('slRange').addEventListener('input', function() {
-  document.getElementById('slLbl').textContent = this.value;
-  document.getElementById('slVal').textContent = this.value + '%';
-});
-
 async function saveSettings() {
   const key    = document.getElementById('iKey').value.trim();
   const secret = document.getElementById('iSecret').value.trim();
   const sl     = parseInt(document.getElementById('slRange').value);
-  const body   = {stop_loss_pct: sl};
+
+  const body = {
+    stop_loss_pct:       sl,
+    use_profit_pct:      document.getElementById('useCustomProfit').checked,
+    daily_profit_pct:    parseFloat(document.getElementById('dailyProfitPct').value) || 5,
+    daily_loss_enabled:  document.getElementById('dailyLossEnabled').checked,
+    daily_loss_pct:      parseFloat(document.getElementById('dailyLossPct').value) || 10,
+    split_entry_enabled: document.getElementById('splitEntryEnabled').checked,
+    first_entry_pct:     parseFloat(document.getElementById('firstEntryPct').value) || 10,
+    max_total_pct:       parseFloat(document.getElementById('maxTotalPct').value) || 50,
+  };
   if (key)    body.api_key    = key;
   if (secret) body.api_secret = secret;
 
