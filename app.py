@@ -64,12 +64,12 @@ state = {
     "stop_loss_pct":        20,
 
     # ── 설정 2: 일일 수익 목표 ─────────────────────────
-    "use_profit_pct":       False,  # False=복리 공식, True=직접 % 입력
-    "daily_profit_pct":     5.0,    # 이 % 수익 달성 시 잠금
+    "use_profit_pct":       True,   # False=복리 공식, True=직접 % 입력
+    "daily_profit_pct":     2.55,   # 이 % 수익 달성 시 잠금
 
     # ── 설정 3: 일일 손실 한도 ─────────────────────────
     "daily_loss_enabled":   True,
-    "daily_loss_pct":       10.0,   # 이 % 손실 시 잠금
+    "daily_loss_pct":       5.0,    # 이 % 손실 시 잠금
 
     # ── 설정 4: 분할매수 ───────────────────────────────
     "split_entry_enabled":  True,
